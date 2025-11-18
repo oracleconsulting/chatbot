@@ -1,36 +1,106 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Solvency II Regulatory Advisory Chatbot
+
+A Next.js 14 application that provides AI-powered regulatory advisory services for Solvency II compliance using RAG (Retrieval-Augmented Generation) and vector search.
+
+## Features
+
+- 🤖 **Streaming Chat Interface**: Real-time responses with citation tracking
+- 📚 **Document Management**: Upload and process Solvency II regulatory documents
+- 🔍 **RAG Retrieval**: Vector-based similarity search with pgvector (384 dimensions)
+- 🔐 **Authentication**: Secure user authentication via Supabase
+- 💾 **Conversation History**: Persistent chat history per user
+- ✅ **Confidence Scoring**: Automatic flagging for human review
+- 📊 **Metadata Filtering**: Hierarchical document organization (Article/Section)
+
+## Tech Stack
+
+- **Framework**: Next.js 14 (App Router)
+- **Language**: TypeScript
+- **Database**: Supabase (PostgreSQL + pgvector)
+- **LLM Provider**: OpenRouter
+- **Styling**: Tailwind CSS
+- **Auth**: Supabase Auth
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ 
+- npm or yarn
+- Supabase account
+- OpenRouter API key
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cd solvency-ii-chatbot
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Set up environment variables:
+   - Copy `.env.local` and add your OpenRouter API key
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Run database migrations:
+   - Execute the SQL scripts in `/supabase/migrations/` in your Supabase SQL editor
 
-## Learn More
+5. Start the development server:
+```bash
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+solvency-ii-chatbot/
+├── app/                    # Next.js app directory
+│   ├── api/               # API routes
+│   ├── chat/              # Chat page
+│   └── layout.tsx         # Root layout
+├── components/            # React components
+├── lib/                   # Core services and utilities
+│   ├── services/          # Business logic services
+│   └── supabase/          # Supabase client
+├── supabase/              # Database migrations
+└── types/                 # TypeScript type definitions
+```
 
-## Deploy on Vercel
+## Core Services
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### EmbeddingService
+Generates 384-dimensional embeddings for queries and documents using sentence-transformers.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### RAGService
+Retrieves top-5 relevant document chunks using cosine similarity search with optional metadata filtering.
+
+### LLMService
+Handles streaming responses from OpenRouter with citation tracking.
+
+### ValidationService
+Implements confidence scoring to flag low-confidence responses for human review.
+
+## API Routes
+
+- `POST /api/chat` - Stream chat responses with RAG
+- `POST /api/documents/ingest` - Upload and process documents
+- `POST /api/embeddings` - Generate embeddings
+- `GET /api/conversations` - Get user conversation history
+
+## Database Schema
+
+- `profiles` - User profiles
+- `documents` - Uploaded documents metadata
+- `document_embeddings` - Vector embeddings with metadata
+- `conversations` - Chat sessions
+- `messages` - Individual chat messages
+- `citations` - Response citations tracking
+
+## License
+
+MIT

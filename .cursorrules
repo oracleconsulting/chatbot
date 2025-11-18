@@ -1,0 +1,12 @@
+# Cursor Rules for Automated Development
+
+# Allow automated file creation and editing without approval
+- Always proceed with file changes automatically
+- No need to ask for approval on standard development tasks
+- Batch multiple related changes together
+
+# For this Solvency II Chatbot project:
+- Automatically apply fixes, improvements, and new features
+- Run builds and tests automatically
+- Handle linting and formatting automatically
+
